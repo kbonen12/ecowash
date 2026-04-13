@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecowash Fort Collins — Exterior Cleaning Services</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a1a; }
+
+    .hero {
+      background: #0e2244;
+      color: white;
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 60px,
+        rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px
+      );
+    }
+    .badge {
+      display: inline-block;
+      background: #c9a227;
+      color: #2a1d00;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 600;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+    }
+    .hero h1 span { color: #4dc9a0; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-primary {
+      background: #4dc9a0;
+      color: #04342c;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #3ab88f; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+    .trust-bar {
+      background: #c9a227;
+      padding: 10px 2rem;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2a1d00;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .trust-bar span::before { content: '✓  '; }
+
+    .section { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0e2244;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: #e1f5ee;
+      border-radius: 12px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0e2244;
+    }
+    .service-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .why-section {
+      background: #0e2244;
+      padding: 3rem 2rem;
+    }
+    .why-inner { max-width: 900px; margin: 0 auto; }
+    .why-section .section-title { color: white; }
+    .why-section .section-sub { color: rgba(255,255,255,0.6); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 2rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .why-num {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #4dc9a0;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .why-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.4;
+    }
+
+    .contact-section {
+      background: #f5f5f3;
+      padding: 3rem 2rem;
+    }
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .phone-display {
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 600;
+      color: #0e2244;
+      margin: 1rem 0;
+      letter-spacing: -0.5px;
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 2rem;
+    }
+    .contact-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: left;
+    }
+    .contact-card-label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .contact-card-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0e2244;
+    }
+
+    .footer {
+      background: #0a1a35;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 13px;
+    }
+    .footer span { color: #4dc9a0; }
+
+    @media (max-width: 480px) {
+      .contact-cards { grid-template-columns: 1fr; }
+      .trust-bar { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div style="position:relative;z-index:1">
+      <div class="badge">CSU Vet Student Owned &amp; Operated — Fort Collins</div>
+      <h1>Exterior cleaning,<br><span>done right.</span></h1>
+      <p class="hero-sub">Eco-safe pressure washing for driveways, sidewalks &amp; patios</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get a free quote</a>
+        <a href="#services" class="btn-secondary">See services</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust-bar">
+    <span>100% Pet-Friendly</span>
+    <span>Eco-Safe Products</span>
+    <span>Local Fort Collins Business</span>
+    <span>CSU Vet Student</span>
+  </div>
+
+  <div class="section" id="services">
+    <p class="section-title">What we clean</p>
+    <p class="section-sub">Professional exterior cleaning for residential &amp; commercial properties</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="1.8" stroke-linecap="round">
+            <rect x="2" y="14" width="20" height="4" rx="1"/>
+            <path d="M4 14V8a2 2 0 012-2h12a2 2 0 012 2v6"/>
+            <line x1="12" y1="14" x2="12" y2="18"/>
+          </svg>
+        </div>
+        <h3>Driveways</h3>
+        <p>Remove oil stains, grime, and built-up dirt from concrete and asphalt surfaces.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="8" x2="21" y2="8"/>
+            <line x1="3" y1="16" x2="21" y2="16"/>
+          </svg>
+        </div>
+        <h3>Sidewalks</h3>
+        <p>Restore walkways to a clean, safe surface — great for curb appeal and safety.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 20h18M5 20V10l7-7 7 7v10"/>
+            <rect x="9" y="14" width="6" height="6"/>
+          </svg>
+        </div>
+        <h3>Patios</h3>
+        <p>Bring your outdoor space back to life — ready for summer entertaining.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9,22 9,12 15,12 15,22"/>
+          </svg>
+        </div>
+        <h3>Other surfaces</h3>
+        <p>Fences, decks, garage floors, and more — just ask for a custom quote.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="why-section">
+    <div class="why-inner">
+      <p class="section-title">Why choose Ecowash?</p>
+      <p class="section-sub">Local, responsible, and results-driven</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num">100%</div>
+          <div class="why-label">Pet-friendly &amp; eco-safe cleaning solutions</div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">CSU</div>
+          <div class="why-label">Vet student — local Fort Collins roots</div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">Fast</div>
+          <div class="why-label">Quick turnaround, flexible scheduling</div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">Fair</div>
+          <div class="why-label">Transparent pricing, no hidden fees</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-section" id="contact">
+    <div class="contact-inner">
+      <p class="section-title">Get in touch</p>
+      <p style="color:#666;font-size:14px;margin-top:6px">Text or call for a free quote — we respond fast</p>
+      <div class="phone-display"><a href="tel:9704305334" style="color:inherit;text-decoration:none">(970) 430-5334</a></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+        <a href="tel:9704305334" class="btn-primary" style="background:#0e2244;color:white">Call now</a>
+        <a href="sms:9704305334" class="btn-secondary" style="color:#0e2244;border-color:#0e2244">Send a text</a>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-label">Business</div>
+          <div class="contact-card-val">Ecowash Fort Collins</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-label">Service area</div>
+          <div class="contact-card-val">Fort Collins, CO</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-val">(970) 430-5334</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-label">Products</div>
+          <div class="contact-card-val">Eco-safe &amp; pet-friendly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 <span>Ecowash Fort Collins</span> &middot; CSU Vet Student Owned &amp; Operated &middot; (970) 430-5334
+  </footer>
+
+</body>
+</html>
